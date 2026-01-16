@@ -22,3 +22,75 @@ Now, we want to make sure that we have connectivity. From the fw01 machine go to
 
 <img width="1011" height="210" alt="Screenshot 2026-01-13 at 4 03 02 PM" src="https://github.com/user-attachments/assets/cfdfbfa2-c0b9-4720-a968-fd15566d8f77" />
 
+***
+
+## wks01-jayden
+
+First we want to make sure the LAN network adapter is connected to the wks01 machine. 
+
+<img width="937" height="569" alt="Screenshot 2026-01-15 at 9 04 04 PM" src="https://github.com/user-attachments/assets/bcef1219-b554-4630-a3b4-a3c91606c989" />
+
+Now, we wanna rename the PC to wks01-firstname, which in my case is wks01-jayden
+
+<img width="223" height="93" alt="Screenshot 2026-01-15 at 9 14 17 PM" src="https://github.com/user-attachments/assets/f77da47c-4b76-46ac-8552-dacd16089727" />
+
+Then we need to create a local admin account for our own use. 
+
+<img width="531" height="168" alt="Screenshot 2026-01-15 at 9 09 20 PM" src="https://github.com/user-attachments/assets/13f86966-8d14-4625-89cc-1f513a2b217e" />
+<img width="401" height="455" alt="Screenshot 2026-01-15 at 9 17 18 PM" src="https://github.com/user-attachments/assets/5f24c03b-0abe-49b2-918a-11c36fa9fb35" />
+
+Now we can login with our newly create account. 
+
+<img width="464" height="477" alt="Screenshot 2026-01-15 at 9 19 50 PM" src="https://github.com/user-attachments/assets/a3b2282b-dd25-4b68-ac9c-20e7cf333e24" />
+
+When first logging in with the new account, make sure to turn off all privacy settings. 
+
+<img width="1065" height="684" alt="Screenshot 2026-01-15 at 9 22 18 PM" src="https://github.com/user-attachments/assets/834241e3-9cc0-4102-8a6c-53f2776df441" />
+
+Next we need to configure the ethernet connection so we can access pfsense. The configuration can be seen below: 
+
+<img width="480" height="498" alt="Screenshot 2026-01-15 at 9 26 49 PM" src="https://github.com/user-attachments/assets/2db01362-af21-4c72-a500-1e75abec624a" />
+
+***
+
+## PfSense Configuration on wks01-jayden
+
+You can access PfSense by typing the IP shown below into a browser. 
+
+<img width="377" height="186" alt="Screenshot 2026-01-15 at 9 28 30 PM" src="https://github.com/user-attachments/assets/4546adbf-d289-4a6b-9801-7fe82e7da54a" />
+
+The login is admin/pfsense. When logging in follow the configuration steps and input the following: 
+
+* Hostname:fw01-yourfirstname
+* Domain: yourfirstname.local
+* Primary DNS Server 8.8.8.8
+* Uncheck block RFC1918 Private Networks (Step 4)
+
+<img width="967" height="571" alt="Screenshot 2026-01-15 at 9 32 49 PM" src="https://github.com/user-attachments/assets/e466c651-215a-4629-999f-5102aa62460e" />
+<img width="960" height="159" alt="Screenshot 2026-01-15 at 9 33 41 PM" src="https://github.com/user-attachments/assets/cb3ccab5-fe9a-4c99-95bb-9f7bbb1820f4" />
+
+We can test our configurations by seeing if we can ping and resolve the default gateway IP from the wks01-jayden machine. The workstation should also be able to ping google.com. 
+
+<img width="536" height="435" alt="Screenshot 2026-01-15 at 9 37 25 PM" src="https://github.com/user-attachments/assets/bea22138-cead-462a-86a7-6ebb8ad139dc" />
+<img width="715" height="339" alt="Screenshot 2026-01-15 at 9 40 22 PM" src="https://github.com/user-attachments/assets/d216febf-8dcc-4f67-8fb4-3e049f745a12" />
+
+***
+
+## AD/DNS Configuration
+
+Login to the ad01 machine and set the Network settings as follows: 
+* IP:  10.0.5.5
+* Netmask: 255.255.255.0
+* Gateway: 10.0.5.2
+* Preferred DNS: 10.0.5.2
+
+Also set the computer name to ad01-firstname.
+
+<img width="562" height="65" alt="Screenshot 2026-01-15 at 9 57 49 PM" src="https://github.com/user-attachments/assets/d94f3e05-c0d7-4d71-9be8-f74bc7cee7d6" />
+
+Next we are going to use the powershell command line interface to interact with the AD instead of a GUI. 
+
+First we want to install Active Directory and Forests. 
+
+<img width="1064" height="564" alt="Screenshot 2026-01-15 at 10 06 50 PM" src="https://github.com/user-attachments/assets/9ddde0de-d75f-4052-91b9-cf055ae21e08" />
+
