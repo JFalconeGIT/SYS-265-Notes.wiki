@@ -94,3 +94,45 @@ First we want to install Active Directory and Forests.
 
 <img width="1064" height="564" alt="Screenshot 2026-01-15 at 10 06 50 PM" src="https://github.com/user-attachments/assets/9ddde0de-d75f-4052-91b9-cf055ae21e08" />
 
+Now we should be able to see that we are now the domain admin for the newly created domain on ad01. 
+
+<img width="1822" height="962" alt="image" src="https://github.com/user-attachments/assets/da440e71-eca5-42b6-834c-16dc02898e5b" />
+
+***
+
+## Configure mgmt01 
+
+A server 2022 with a GUI, and will remotely manage any server core systems. Remember it should be configured with the LAN network adapter like ad01. The configurations for mgmt are as follows: 
+
+* Using sconfig from command prompt, make updates manual
+* MGMT01 should have the IP address of 10.0.5.10
+* gateway of 10.0.5.2
+* DNS should be set to the IP of the new DNS server
+* Hostname should be mgmt01-firstname
+* Join it to your domain
+
+<img width="1240" height="862" alt="image" src="https://github.com/user-attachments/assets/3df0e602-f9ec-41c2-852c-65126d6b758f" />
+
+The image above shows the mgmt01 machine joined to my domain. 
+
+After rebooting, login to the domain instead of the local host. Below you can see the login for the Domain Admin Account for my domain jayden.local 
+
+<img width="986" height="706" alt="image" src="https://github.com/user-attachments/assets/1f921732-9459-430b-b5ef-1ddabab5cfab" />
+
+Next, we will need to install the following features on mgmt01: 
+
+* Remote Server Administration tools
+* Role Administration tools
+* AD DS and AD LDS tools
+* DHCP Server tools
+* DNS Server tools
+* File Server tools 
+
+<img width="636" height="706" alt="image" src="https://github.com/user-attachments/assets/c1a68454-16a0-4137-b03d-c3959161f19d" />
+
+Now, use server manager and add ad01 to the list of managed servers. 
+
+<img width="1630" height="706" alt="image" src="https://github.com/user-attachments/assets/73a6df29-b350-450e-bf0f-35185066befe" />
+
+### Domain Users 
+
