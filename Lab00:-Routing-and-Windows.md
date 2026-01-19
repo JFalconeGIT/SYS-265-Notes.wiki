@@ -136,3 +136,32 @@ Now, use server manager and add ad01 to the list of managed servers.
 
 ### Domain Users 
 
+From mgmt01, using Active Directory Users and Computers from the Server Manager page, create the following named domain users. 
+
+* first.lastname (domain named user)
+* first.lastname-adm (domain named admin)
+
+The images below show the create of these accounts on my domain.
+
+<img width="798" height="706" alt="image" src="https://github.com/user-attachments/assets/78c6f22a-0386-464d-a1b4-695ebeef8405" />
+<img width="798" height="706" alt="image" src="https://github.com/user-attachments/assets/1f13e5df-dd9e-49d8-b9bc-7aef737626f0" />
+
+Remember to add the -adm account to the domain admins group. 
+
+### DNS 
+
+Next, we need to create a Reverse Lookup Zone for the 10.0.5 network. As well as, a A record and PTR record for fw01. This is done through DNS manager still on mgmt01. 
+
+<img width="914" height="724" alt="image" src="https://github.com/user-attachments/assets/ae6aec49-a07f-43e3-b3f6-ba0b92c07b86" />
+
+Next, we have to manually add the PTR records for ad01 and mgmt01, which can be seen in the screenshot below. 
+
+<img width="1524" height="384" alt="image" src="https://github.com/user-attachments/assets/52befb2b-d270-44c2-945a-4f6751a3112e" />
+
+Now, we need to logout and re-login as the -adm@yourdomain account. 
+
+<img width="1322" height="384" alt="image" src="https://github.com/user-attachments/assets/8a15aee1-f55b-4807-a50b-7a9d19618b23" />
+
+***
+
+## DNS
