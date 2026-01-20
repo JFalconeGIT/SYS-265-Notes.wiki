@@ -1,6 +1,17 @@
 # Overview 
 
+This lab's focus is to build out the environment we will be working on in the SYS-265 class. It's mainly a foundational network that incorporates routing and Windows system operations, specifically Windows 2022 Server Core. 
 
+The lab consists of the following components that we will have to further configure: 
+
+<img width="333" height="471" alt="dummy" src="https://github.com/user-attachments/assets/0e8acbbf-af38-4c8d-bad6-a851cada2202" />
+
+* FW01: pfsense based firewall for routing traffic between LAN and WAN. 
+* WKS01: A Workstation connected to the LAN for pfsense configuration. 
+* AD01: The 2022 Windows Server Core that will be configured as our Active Directory server with our domain. 
+* MGMT01: Remotely managed server core system and manages Active Directory. 
+
+Further configurations for each component of the network is explained throughout the lab steps. 
 
 ***
 
@@ -107,7 +118,7 @@ A server 2022 with a GUI, and will remotely manage any server core systems. Reme
 * Using sconfig from command prompt, make updates manual
 * MGMT01 should have the IP address of 10.0.5.10
 * gateway of 10.0.5.2
-* DNS should be set to the IP of the new DNS server
+* DNS should be set to the IP of the new DNS server (10.0.5.5) 
 * Hostname should be mgmt01-firstname
 * Join it to your domain
 
@@ -154,9 +165,7 @@ Next, we need to create a Reverse Lookup Zone for the 10.0.5 network. As well as
 
 <img width="914" height="724" alt="image" src="https://github.com/user-attachments/assets/ae6aec49-a07f-43e3-b3f6-ba0b92c07b86" />
 
-Next, we have to manually add the PTR records for ad01 and mgmt01, which can be seen in the screenshot below. 
-
-<img width="1524" height="384" alt="image" src="https://github.com/user-attachments/assets/52befb2b-d270-44c2-945a-4f6751a3112e" />
+Next, we have to manually add the PTR records for ad01 and mgmt01. 
 
 Now, we need to logout and re-login as the -adm@yourdomain account. 
 
@@ -166,18 +175,50 @@ Now, we need to logout and re-login as the -adm@yourdomain account.
 
 ## Joining wks01 to the domain
 
-Now joining wks01 as the named domain user isn't as simple as it can be for other joinings. 
+Now joining wks01 as the named domain user isn't as simple as it can be for other joining. We need to make sure we change the DNS to 10.0.5.5 since it is the new DNS server IP. 
+
+<img width="1822" height="1250" alt="image" src="https://github.com/user-attachments/assets/898ac12d-47a3-4f20-8a0e-c33075ca96fc" />
+
+<img width="1134" height="364" alt="image" src="https://github.com/user-attachments/assets/8122f987-16e2-4d93-b7a4-2dabb6b9f87c" />
 
 ***
 
 ## Deliverables 
 
-1. 
-<img width="1172" height="784" alt="image" src="https://github.com/user-attachments/assets/20405802-8180-4815-9b2d-f711719b79f6" />
+1. Invoke powershell on mgmt01 and query the active directory for your three Windows computers:
 
-2. 
+<img width="1086" height="886" alt="image" src="https://github.com/user-attachments/assets/67bfdf57-2e2c-412c-981f-2fc249838681" />
 
-3. 
-<img width="1764" height="806" alt="image" src="https://github.com/user-attachments/assets/eef7869f-def1-43f7-83f2-206787a70697" />
+2. Enumerate your two named Domain Users (adjust filter for your name):
 
-4. 
+<img width="1376" height="808" alt="image" src="https://github.com/user-attachments/assets/de38f017-23e8-4364-82d5-6512d7da8347" />
+
+3. Print your DNS Server address and DNS A Records:
+
+<img width="1714" height="774" alt="image" src="https://github.com/user-attachments/assets/c5051a9e-8de9-46ca-a74c-cc60a9e17a41" />
+
+4. Check the first 3 hops of your route.  Your network route should go through fw01's LAN interface(10.0.5.2) to the WAN default gateway 10.0.17.2 and then out through the CYBER.LOCAL default gateway on the 192.168.4.0/24 Network.  You can use the powershell or the traditional tracert method:
+
+<img width="980" height="364" alt="image" src="https://github.com/user-attachments/assets/84552f1e-41ac-4663-8064-dc9943a423ff" /> 
+
+5. Deliverable 3 asked for A records.  Figure out how to enumerate all the PTR records.  Provide the command and the output PTR records.  Here's what the output should look like:
+
+<img width="1830" height="364" alt="image" src="https://github.com/user-attachments/assets/e5a728b8-15b5-4e4c-9b88-feb05e18b9ae" />
+
+***
+
+# Learned Items: 
+
+## New command learned: 
+
+`Get-DNSServerResourceRecord -ZoneName -ComputerName -RRType`
+
+This command pulls the DNS server record of a specific domain, computer name, and record type. This makes it very easy to find all record types associated with a certain domain. 
+
+## Windows Server Core: 
+
+A streamlined, and in the case of this lab, a CLI-only version of Windows Server. Having the CLI only version reduces resource usage since it doesn't have to load a GUI. However, it makes it slightly harder to navigate since everything is done through commands. [Reference](https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core)
+
+## DevOps
+
+Integrates development and operations with the idea of enhancing collaboration, efficiency, and automation within IT teams. This continuously measures application performance. A lot of what DevOps does stems from automation. What they do is write software in small chunks so it is easier to implement both updates and deployment. It's meant to monitor, measure, and improve the working code everyday. Main example is setting up alerts for security events. 
