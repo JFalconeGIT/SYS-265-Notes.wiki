@@ -164,6 +164,12 @@ Now, we need to logout and re-login as the -adm@yourdomain account.
 
 ***
 
+## Joining wks01 to the domain
+
+Now joining wks01 as the named domain user isn't as simple as it can be for other joinings. 
+
+***
+
 ## Deliverables 
 
 1. 
@@ -172,3 +178,6 @@ Now, we need to logout and re-login as the -adm@yourdomain account.
 2. 
 
 3. 
+<img width="1764" height="806" alt="image" src="https://github.com/user-attachments/assets/eef7869f-def1-43f7-83f2-206787a70697" />
+
+4. 
