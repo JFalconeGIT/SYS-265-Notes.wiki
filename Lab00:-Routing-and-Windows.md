@@ -164,4 +164,11 @@ Now, we need to logout and re-login as the -adm@yourdomain account.
 
 ***
 
-## DNS
+## Deliverables 
+
+1. 
+<img width="1172" height="784" alt="image" src="https://github.com/user-attachments/assets/20405802-8180-4815-9b2d-f711719b79f6" />
+
+2. 
+
+3. 
