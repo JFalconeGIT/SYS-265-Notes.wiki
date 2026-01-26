@@ -44,3 +44,4 @@ You can double check that everything was configured properly using Windows Power
 A link to the PowerShell script can be found [here.](https://github.com/JFalconeGIT/SYS-265-Notes/blob/main/DHCP.ps1) The output can be seen below: 
 
 <img width="1124" height="202" alt="image" src="https://github.com/user-attachments/assets/19fe6274-30fb-4329-90eb-96cffb10a4a0" />
+
