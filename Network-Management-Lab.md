@@ -1,0 +1,118 @@
+# Overview: 
+
+This lab will go through the configuration of SNMP services on fw01, web01, and ad01. We will configure a network monitoring system called nmon01, where we will query our systems for SNMP properties. 
+
+***
+
+## Prereqs: 
+
+* Set up web01 with configurations: 
+> * 10.0.5.200/24 
+> * web01-name
+
+* AD is happy and DNS Names are resolving properly
+
+***
+
+# Configure fw01's SNMP Service:
+
+Configure SNMP services on pfsense on wks01. Fill out the rest of the SNMP daemon settings, and pay attention to the community string specifically. Also make sure to bind the SNMP to the LAN interface, and use your name for the system contact. 
+
+<img width="1852" height="1094" alt="image" src="https://github.com/user-attachments/assets/e5c2b9ac-9e80-41ca-8d10-31b384af50f8" />
+
+***
+
+# Configure nmon01:
+
+* Configure nmon01 with configurations: 
+> * 10.0.5.11/24 
+> * DNS - 10.0.5.5 
+> * Domain name 
+> * hostname
+> * create named user 
+> * disable root ssh
+> * manage with ssh from mgmt01
+
+Use this [link](https://github.com/JFalconeGIT/Sys-255-Notes/wiki/LAB-3-‐-Linux-Configuration) for help in configurations. 
+
+***
+
+# Install and Test SNMP Client on nmon01: 
+
+<img width="1838" height="1102" alt="image" src="https://github.com/user-attachments/assets/b7c36aec-d959-4944-8436-b5db0c01a58f" />
+
+## Deliverable 1: 
+
+Take a screenshot of the output that shows some of the SNMP values from fw01 (note the nslookup to make sure of the hostname).
+
+<img width="1852" height="1094" alt="image" src="https://github.com/user-attachments/assets/022e0765-02c5-47e7-9560-18b7f2ddede2" />
+
+***
+
+# Install SNMPD (a SNMP Server) on web01: 
+
+Now use web01 to install the SNMP Server tools. 
+
+<img width="1852" height="1094" alt="image" src="https://github.com/user-attachments/assets/63840153-7387-4745-9ef0-a7cf637bed35" />
+
+However, the default SNMP configuration doesn't suit our needs, so make a backup of the configuration and create a new blank version. `/etc/snmp/snmpd.conf`
+
+<img width="1852" height="1104" alt="image" src="https://github.com/user-attachments/assets/3594e0c0-0446-4e31-aac6-81b8de75bbe8" />
+
+Edit your new snmpd.conf to reflect the following contents (these should be the only four lines in the file):
+
+<img width="1852" height="222" alt="image" src="https://github.com/user-attachments/assets/50b1ccf8-311f-4da4-9ea0-bd4af2e4ec49" />
+
+Next, do the following: 
+
+* enable and start the snmpd service
+* check the status of the snmpd service and debug any errors
+* allow port 161/udp or the snmp service through the firewall permanently
+* From nmon01, query web01
+
+<img width="1852" height="534" alt="image" src="https://github.com/user-attachments/assets/3aeb0425-f2c4-4e44-90bb-c9c79fb091c4" />
+
+<img width="1852" height="254" alt="image" src="https://github.com/user-attachments/assets/e6a7ef65-ed50-474b-99f4-28355281c14d" />
+
+## Deliverable 2: 
+
+Provide the output from the following command run on nmon01.
+
+<img width="1852" height="1090" alt="image" src="https://github.com/user-attachments/assets/504523d7-d5b6-4056-9f29-2d19bc270538" />
+
+***
+
+# Install SNMP Service on AD01:
+
+Figure out how to install the SNMP Service feature on AD01 using Server Management through mgmt01. 
+
+<img width="1852" height="1090" alt="image" src="https://github.com/user-attachments/assets/11f3c5c6-011e-411f-ad44-4981b77aad41" />
+
+***
+
+# Install SNMP Tools on MGMT01:
+
+Figure out how to install the SNMP-Tools Remote Administration Feature on MGM01
+
+<img width="1852" height="1090" alt="image" src="https://github.com/user-attachments/assets/a17cab5c-ed10-4283-8111-5f8860c4d31e" />
+
+***
+
+# Enable Remote Management on AD01:
+
+Remote Computer Management doesn't work immediately for our remote AD01 Server due to firewall restrictions as seen in the error message. 
+
+<img width="1852" height="1090" alt="image" src="https://github.com/user-attachments/assets/2835fa5a-83fc-4311-93e1-468fd107690b" />
+
+You will need to fix this by invoking a remote PowerShell session with AD01 from mgmt01. 
+Change the firewall rules by enabling the "Remote Event Log Management" Firewall group.
+
+<img width="1852" height="122" alt="image" src="https://github.com/user-attachments/assets/20616159-201a-4190-887d-1afc434ab153" />
+
+Now try the Remote Computer Management session again and the error should go away. 
+
+<img width="1464" height="1050" alt="image" src="https://github.com/user-attachments/assets/b30184ad-0925-4e5d-8514-43860c1fc94e" />
+
+***
+
+# SNMP Service Security Properties on AD01
