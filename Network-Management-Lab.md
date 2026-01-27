@@ -117,3 +117,32 @@ Now try the Remote Computer Management session again and the error should go awa
 
 # SNMP Service Security Properties on AD01
 
+Adjust the SNMP service properties on AD01 to add the SYS265 community string and limit queries to those from nmon01. Restart the SNMP Service on ad01: 
+
+<img width="1464" height="1050" alt="image" src="https://github.com/user-attachments/assets/ea9b3f6a-9e27-4a5c-b7c6-008330cb1146" />
+
+***
+
+# Query AD01 from nmon01: 
+
+Find out how much snap information is available. 
+
+## Deliverable 3: 
+
+Provide the output of the SNMP system values on ad01 with the following command. 
+
+<img width="1424" height="740" alt="image" src="https://github.com/user-attachments/assets/69b33407-6ba5-43fc-90dd-20f00a7dba98" />
+
+***
+
+# Capturing snmp packets nmon01->web01: 
+
+On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII](https://en.wikipedia.org/wiki/ASCII) format.
+
+
+
+On nmon01, run your previous system query against web01.
+
+## Deliverable 4.  Provide a screenshot from the tcpdump session on web01 that shows the clear text community string:
+
+
