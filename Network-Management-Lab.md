@@ -2,6 +2,18 @@
 
 This lab will go through the configuration of SNMP services on fw01, web01, and ad01. We will configure a network monitoring system called nmon01, where we will query our systems for SNMP properties. 
 
+## SNMP 
+
+SNMP stands for Simple Network Management Protocol, and is an internet standard protocol for both collecting and organizing data about managed devices on IP networks. It is also used for modifying that information to change device behavior. SNMP is mainly used in network management for monitoring, and what it does is expose management data in the form of variables on the managed systems organized in MIB, or a Management Information Base. These variables can be remotely queried by managing either application or commands. A lot of this will be scene in the lab below. 
+
+There's three main versions of SNMP: 
+
+* SNMPv1 - The original version
+* SNMPv2
+* SNMPv3
+
+SNMP operates using a client/server pull method, listening on port 161/UDP. It responds to events, known as "traps," using port 162/UDP. SNMP utilizes a community string—essentially a password—which is sent in clear text and is often set by default to “public” to access read-only resources. The protocol involves three main components: the managed device, the SNMP service or agent (running on the device), and the network management system. Data collected by SNMP is stored in the Management Information Base (MIB), which contains a hierarchical list of Object Identifiers (OIDs).
+
 ***
 
 ## Prereqs: 
@@ -137,12 +149,11 @@ Provide the output of the SNMP system values on ad01 with the following command.
 
 # Capturing snmp packets nmon01->web01: 
 
-On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII](https://en.wikipedia.org/wiki/ASCII) format.
-
-
-
-On nmon01, run your previous system query against web01.
+On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII](https://en.wikipedia.org/wiki/ASCII) format. On nmon01, run your previous system query against web01.
 
 ## Deliverable 4.  Provide a screenshot from the tcpdump session on web01 that shows the clear text community string:
 
+<img width="1830" height="1102" alt="image" src="https://github.com/user-attachments/assets/02b0a017-d0fc-4066-b8b6-f31e6f066d58" />
+
+***
 
