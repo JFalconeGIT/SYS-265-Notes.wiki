@@ -1,3 +1,3 @@
 Welcome to the SYS-265-Notes wiki!
 
-This will be a main directory for all of my notes taken in the class.
+This will be the main directory for all my class notes for Labs and Projects for SYS-265 at Champlain College.
