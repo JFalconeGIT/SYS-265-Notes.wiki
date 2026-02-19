@@ -96,5 +96,32 @@ Screenshot showing PuTTY or powershell SSH session from mgmt01 (use hostname, no
 
 # Install Docker 
 
-I will be using instructions for steps 1-3. These instructions can be found [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04).
+I will be using instructions for steps 1-3. These instructions can be found [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04), and [here](https://docs.docker.com/engine/install/ubuntu/)
+
+***
+
+# Deliverable 2  
+Confirm the Docker Service is running and provide a screenshot.
+
+<img width="1269" height="765" alt="image" src="https://github.com/user-attachments/assets/ee0527fb-947a-4454-9049-e75a74450d8a" />
+
+***
+
+# Deliverable 3
+Confirm that your sudo user can access and print version information by taking a screenshot.
+
+<img width="1014" height="996" alt="image" src="https://github.com/user-attachments/assets/d942a983-6a07-4ac6-ba80-e0c15b633285" />
+
+## [Executing the Docker Command Without Sudo](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04#step-2-executing-the-docker-command-without-sudo-optional)
+
+***
+
+# Deliverable 4
+After running the docker hello world application as your named user & providing a screenshot, explain what has happened?
+
+<img width="1284" height="980" alt="image" src="https://github.com/user-attachments/assets/34057826-d057-4ecb-895c-cd647e1c891e" />
+
+In the screenshot above, the system can't find the Hello World file locally, so it turns to Docker's repository to pull and display it.
+
+***
 
