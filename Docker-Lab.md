@@ -14,8 +14,9 @@ You will need to figure out how to use:
 
 ## Configure Ubuntu Cloud Server using netplan: 
 
-`sudo passwd champuser
-cd /etc/netplan
+`sudo passwd champuser`
+
+`cd /etc/netplan
 sudo vi 00-installer-config.yaml`
 
 <img width="936" height="596" alt="image" src="https://github.com/user-attachments/assets/cd136e73-7ade-405e-96bf-ea9d0e6ed38f" />
@@ -56,15 +57,15 @@ sudo vi /etc/hostname`
 
 ## Named Sudo User: Ubuntu
 
-`sudo adduser jayden
-sudo usermod -aG adm jayden 
-sudo adduser jayden sudo 
-id jayden
-su - jayden`
+`sudo adduser jayden`
+`sudo usermod -aG adm jayden`
+`sudo adduser jayden sudo`
+`id jayden`
+`su - jayden`
 
 ***
 
-## Disable the SSH root login: Ubuntu 20.04 Cloud Server
+## Disable the SSH root login
 
 `sudo vi /etc/ssh/sshd_config`
 
@@ -74,16 +75,23 @@ Save and reset the service - `service ssh restart` `service ssh start`
 
 ***
 
+# Don't Forget to Add docker01 to DNS records
+
+***
+
 ## Adding docker01 to realm 
 
-`sudo apt-get install realmd
-realm discover jayden.local`
+`sudo apt-get install realmd`
+
+`realm discover jayden.local`
 
 * Install all the required packages listed in this output. In my use case, run the following:
 
-`sudo apt-get update
-sudo apt install sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
-sudo realm join jayden.local`
+`sudo apt-get update`
+
+`sudo apt install sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit`
+
+`sudo realm join jayden.local`
 
 # Deliverable 1 
 Screenshot showing PuTTY or powershell SSH session from mgmt01 (use hostname, not ip address).  Elevate to root using sudo -i and within the session, ping champlain.edu.
