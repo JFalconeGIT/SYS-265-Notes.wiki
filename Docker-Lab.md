@@ -85,7 +85,7 @@ Save and reset the service -
 
 ***
 
-# Don't Forget to Add docker01 to DNS records
+# Don't forget to add docker01 to DNS records
 
 ***
 
@@ -104,7 +104,7 @@ Save and reset the service -
 `sudo realm join jayden.local`
 
 # Deliverable 1 
-Screenshot showing PuTTY or powershell SSH session from mgmt01 (use hostname, not ip address).  Elevate to root using sudo -i and within the session, ping champlain.edu.
+Screenshot showing a PuTTY or PowerShell SSH session from mgmt01 (use the hostname, not the IP address).  Elevate to root using sudo -i and within the session, ping champlain.edu.
 
 <img width="1306" height="1406" alt="image" src="https://github.com/user-attachments/assets/31ec46d5-fa52-4b3d-9aed-013ba75ee2df" />
 
@@ -120,14 +120,14 @@ Confirm the Docker Service is running and provide a screenshot.
 <img width="1269" height="765" alt="image" src="https://github.com/user-attachments/assets/ee0527fb-947a-4454-9049-e75a74450d8a" />
 
 # Deliverable 3
-Confirm that your sudo user can access and print version information by taking a screenshot.
+Could you confirm that your sudo user can access and print version information by taking a screenshot?
 
 <img width="1014" height="996" alt="image" src="https://github.com/user-attachments/assets/d942a983-6a07-4ac6-ba80-e0c15b633285" />
 
 ## [Executing the Docker Command Without Sudo](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04#step-2-executing-the-docker-command-without-sudo-optional)
 
 # Deliverable 4
-After running the docker hello world application as your named user & providing a screenshot, explain what has happened?
+After running the Docker hello world application as your named user & providing a screenshot, could you explain what happened?
 
 <img width="1284" height="980" alt="image" src="https://github.com/user-attachments/assets/34057826-d057-4ecb-895c-cd647e1c891e" />
 
@@ -137,11 +137,10 @@ In the screenshot above, the system can't find the Hello World file locally, so 
 
 # Install Docker-Compose
 
-The reference for this portion can be found [here.](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-22-04)
+The reference for this portion can be found [here](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-22-04)
 
 # Deliverable 5
-Provide a screenshot that shows the docker-compose version.
-
+Could you provide a screenshot that shows the Docker Compose version?
 <img width="1206" height="170" alt="image" src="https://github.com/user-attachments/assets/5a93b222-1c5c-423d-a065-3c6d03addb91" />
 
 ***
@@ -169,7 +168,7 @@ Using commands, do the following:
 
 * Print out the current version of the Linux kernel
 
-* Invoke the container of the stored Ubuntu image as well as an interactive bash command prompt
+* Invoke the container of the stored Ubuntu image, as well as an interactive bash command prompt
 
 * Print out the kernel being used by the Ubuntu container 
 
@@ -185,7 +184,7 @@ The kernels are ensuring they are fully compatible with other kernels and versio
 
 # Docker Web Application 
 
-The following will pull down the image, application, and dependencies associated with a simple python web app. 
+The following will download the image, application, and dependencies for a simple Python web app. 
 
 <img width="1314" height="506" alt="image" src="https://github.com/user-attachments/assets/f3c7b3c9-0dac-4cd2-b893-0d705aea5418" />
 
@@ -205,7 +204,7 @@ Run the command `docker ps` and take a look at the output. The output should be 
 
 <img width="1252" height="79" alt="image" src="https://github.com/user-attachments/assets/70dec2a3-e572-4360-a98e-9c86530ae42d" />
 
-We will call this "PortX"
+We will call this "PortX."
 
 Docker has configured packet forwarding on the base OS. Traffic destined to host PortX/tcp will be sent to the containerized application listening on 80/tcp. We will also need to allow port 32768 through the firewall since that is the port seen in the screenshot above. 
 
@@ -215,17 +214,17 @@ Docker has configured packet forwarding on the base OS. Traffic destined to host
 
 <img width="2554" height="1512" alt="image" src="https://github.com/user-attachments/assets/3c5bea25-1871-48c7-99dc-3250dc4269ee" />
 
-Stop the testapp.
+Could you stop the testapp?
 
 <img width="2554" height="254" alt="image" src="https://github.com/user-attachments/assets/faccd189-1ddf-4507-b0a7-4298c813b596" />
 
 ***
 
-# Dockerized Wordpress
+# Dockerized WordPress
 
 In this example, we will use a Docker Compose file (docker-compose.yml) to identify the attributes of a WordPress installation, including the operating system, software, and database dependencies. We will use Docker Compose (rather than Docker run) to bring up the container.
 
-Parse instructions on [Quickstart: Compose and WordPress](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql) to create and configure a new wordpress image.
+Parse instructions on [Quickstart: Compose and WordPress](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql) to create and configure a new WordPress image.
 
 <img width="904" height="561" alt="image" src="https://github.com/user-attachments/assets/21d4fa4a-2601-4145-8e58-c2dca105810f" />
 
@@ -239,11 +238,10 @@ Parse instructions on [Quickstart: Compose and WordPress](https://github.com/doc
 
 ## Access and Edit WordPress
 
-Open a browser and navigate to: http://docker01-yourname:8080
+Open a browser and navigate to: http://docker01-yourname:8080.
+Could you complete the WordPress installation through the web interface?.
 
-Complete the WordPress installation through the web interface.
-
-Finally, edit the page already created by wordpress. 
+Finally, could you edit the page that WordPress already created? 
 
 <img width="1288" height="686" alt="image" src="https://github.com/user-attachments/assets/7aefffd4-e73f-445d-a9a8-21bf4c6cab75" />
 
@@ -251,7 +249,8 @@ Finally, edit the page already created by wordpress.
 
 # Reflection
 
-This lab was only challenging in the aspect of knowing the differences between commands and how they interact with the installation and system as a whole. It was also important to note that a lot of documentation given through the class was for Ubuntu version 20.04, compared to our currently installed version of 24.04
+This lab was only challenging in understanding the differences between commands and how they interact with the installation and the system as a whole. It was also important to note that a lot of the documentation given through the class was for Ubuntu version 20.04, compared to our currently installed version of 24.04
 
-However, when it came to the actual installation of Docker, the only issues that I really came across was ensuring that wordpress didn't automatically set a password. I had to restart this part because at one point when I was first creating my wordpress, it automatically set a password that I didn't remember. 
+However, during the actual Docker installation, the only issue I encountered was ensuring that WordPress didn't automatically set a password. I had to restart this part because, when I was first creating my WordPress site, it automatically set a password I didn't remember. 
 
+During this lab, I learned that Docker is an incredibly powerful tool for quickly spinning up server instances or stacks in just minutes or even seconds. Using Docker, we were able to create a WordPress server in the time it took to write the compose file and execute the run command. This is truly impressive compared to setting up a full stack for a server using multiple virtual machines (VMs) or multiple daemons on a single VM.
