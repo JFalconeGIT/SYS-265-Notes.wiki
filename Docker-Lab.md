@@ -23,9 +23,11 @@ sudo vi 00-installer-config.yaml`
 
 and use the following command to save and confirm the settings: 
 
-`sudo netplan apply 
-ip addr 
-ip route show`
+`sudo netplan apply`
+ 
+`ip addr` 
+
+`ip route show`
 
 [Resource](https://gal.vin/posts/2023/ubuntu-static-ip/)
 
@@ -33,9 +35,11 @@ ip route show`
 
 ## Hostname Configs: 
 
-`cd ~
-cd /etc/netplan
-sudo vi /etc/hostname`
+`cd ~`
+
+`cd /etc/netplan`
+
+`sudo vi /etc/hostname`
 
 * change hostname to docker01-jayden
 
@@ -58,9 +62,13 @@ sudo vi /etc/hostname`
 ## Named Sudo User: Ubuntu
 
 `sudo adduser jayden`
+
 `sudo usermod -aG adm jayden`
+
 `sudo adduser jayden sudo`
+
 `id jayden`
+
 `su - jayden`
 
 ***
@@ -71,7 +79,9 @@ sudo vi /etc/hostname`
 
 > * PermitRootLogin - replace yes with no
 
-Save and reset the service - `service ssh restart` `service ssh start`
+Save and reset the service - 
+`service ssh restart` 
+`service ssh start`
 
 ***
 
@@ -138,7 +148,7 @@ Provide a screenshot that shows the docker-compose version.
 
 ## Hello SYS-265
 
-The following command pulls down an Arch Linux-based [docker image (https://hub.docker.com/_/archlinux), invokes it in a container, and runs /bin/echo "HELLO SYS-265 SNOWY DAYS '' before deleting the container.
+The following command pulls down an Arch Linux-based [docker image](https://hub.docker.com/_/archlinux), invokes it in a container, and runs /bin/echo "HELLO SYS-265 SNOWY DAYS" before deleting the container.
 
 # Deliverable 6 
 Provide a screenshot showing your "Hello Message":
@@ -216,4 +226,32 @@ Stop the testapp.
 In this example, we will use a Docker Compose file (docker-compose.yml) to identify the attributes of a WordPress installation, including the operating system, software, and database dependencies. We will use Docker Compose (rather than Docker run) to bring up the container.
 
 Parse instructions on [Quickstart: Compose and WordPress](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql) to create and configure a new wordpress image.
+
+<img width="904" height="561" alt="image" src="https://github.com/user-attachments/assets/21d4fa4a-2601-4145-8e58-c2dca105810f" />
+
+## Start WordPress Container
+
+<img width="228" height="45" alt="image" src="https://github.com/user-attachments/assets/23ee881b-f94d-4652-9aa8-aef0db81c154" />
+
+## Allow Ports through firewall
+
+<img width="446" height="66" alt="image" src="https://github.com/user-attachments/assets/bc062692-93fe-421b-bf1c-420b27b7e898" />
+
+## Access and Edit WordPress
+
+Open a browser and navigate to: http://docker01-yourname:8080
+
+Complete the WordPress installation through the web interface.
+
+Finally, edit the page already created by wordpress. 
+
+<img width="1288" height="686" alt="image" src="https://github.com/user-attachments/assets/7aefffd4-e73f-445d-a9a8-21bf4c6cab75" />
+
+***
+
+# Reflection
+
+This lab was only challenging in the aspect of knowing the differences between commands and how they interact with the installation and system as a whole. It was also important to note that a lot of documentation given through the class was for Ubuntu version 20.04, compared to our currently installed version of 24.04
+
+However, when it came to the actual installation of Docker, the only issues that I really came across was ensuring that wordpress didn't automatically set a password. I had to restart this part because at one point when I was first creating my wordpress, it automatically set a password that I didn't remember. 
 
