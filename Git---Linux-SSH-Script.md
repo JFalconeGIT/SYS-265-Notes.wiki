@@ -101,6 +101,8 @@ Oops... the intent was to include the actual hostname in the README file.  Figur
 
 Now, the local repository on docker01 is out of sync with the online version because the push from mgmt01 hasn't been reflected in it. Let's sort that out.
 
+# Deliverable 5.  Provide a screenshot similar to the one below, that shows README.md being pulled.
+
 <img width="1124" height="680" alt="image" src="https://github.com/user-attachments/assets/be56609a-1ad1-44d0-8ffe-a56bf61deb87" />
 
 ***
@@ -113,5 +115,81 @@ Once GIT is installed, you can clone the repo the same way as before.
 
 `sudo git clone https://USERNAME:TOKEN@github.com/USERNAME/REPOSITORY`
 
-Let's organize our local repository a bit and then push the changes up to GitHub.  We are going to create a few directories and a shell script called secure-ssh.sh
+Let's organize our local repository a bit, then push the changes to GitHub.  We are going to create a few directories and a shell script called secure-ssh.sh
 
+### Troubleshooting 
+
+I came across an issue that relates to the following errors shown below. 
+
+<img width="1512" height="450" alt="image" src="https://github.com/user-attachments/assets/5f2a629d-3350-4feb-ac9b-652f503cc589" />
+
+To fix this permission issue, I had to add the web01 user to the group that can edit and add to the cloned GIT directory. Now we can continue with creating the directories. 
+
+<img width="1280" height="138" alt="image" src="https://github.com/user-attachments/assets/c6d7d146-a2d7-4e7b-8976-c93495f3e172" />
+
+<img width="1182" height="394" alt="image" src="https://github.com/user-attachments/assets/495536b5-7bd1-41a5-b6ca-5908363554b4" />
+
+<img width="1893" height="433" alt="image" src="https://github.com/user-attachments/assets/c76aca51-5a1d-4667-82a3-17c329b386e6" />
+
+# Deliverable 6:
+Provide a screenshot that shows your submitted secure-ssh.sh file
+
+<img width="701" height="310" alt="image" src="https://github.com/user-attachments/assets/296d32c8-41cc-429c-85ef-cc98a8fe4237" />
+
+***
+
+# RSA keypair
+
+Create an RSA Keypair on web01, with no passphrase required.  Copy the PUBLIC key to the local repo, see the last two lines.
+
+<img width="1200" height="802" alt="image" src="https://github.com/user-attachments/assets/29770d86-2334-4f21-8fa2-b278f90bd876" />
+
+Now add, commit and push your web01 modifications.
+
+# Deliverable 7:
+Provide a screenshot that shows your public key on github.
+
+<img width="1894" height="226" alt="image" src="https://github.com/user-attachments/assets/8ece6933-e4fe-45c2-8ab8-82a57fde2015" />
+
+***
+
+# Hardening Script
+
+On docker01, pull to synchronize your repo.
+
+<img width="1194" height="650" alt="image" src="https://github.com/user-attachments/assets/77fc86e0-8b37-4943-97f5-e93b3970b45c" />
+
+<img width="1908" height="488" alt="image" src="https://github.com/user-attachments/assets/491686c0-2200-4e0b-b352-5ed2b1b2bbbf" />
+
+Now test your manual configuration web01-> docker01.
+
+# Deliverable 8:
+Provide a screenshot showing the passwordless login.
+
+<img width="1326" height="1348" alt="image" src="https://github.com/user-attachments/assets/535e0124-fdce-4b83-aa90-e541db380f35" />
+
+Modify your secure-ssh.sh script to do the following:
+
+Using a passed parameter for username, such as ./secure-ssh.sh testuser12, create a passwordless user such that the user with the associated private key on web01 can log in without a password. 
+
+<img width="1158" height="132" alt="image" src="https://github.com/user-attachments/assets/60eb3592-720f-4247-a3ff-198a445ba450" />
+
+<img width="1250" height="988" alt="image" src="https://github.com/user-attachments/assets/e2103297-fd5a-466a-b940-818bc32ed250" />
+
+***
+
+# Key Takeaways: 
+
+* SSH key authentication allows login without passwords using a private/public key pair.
+
+* The public key goes on the server (authorized_keys).
+
+* The private key stays on the client (ex: web01) and is never shared.
+
+* Git works best when managing actual configuration files and scripts instead of just documentation.
+
+* Personal Access Tokens are mandatory for git push actions on GitHub, as traditional password authentication has been discontinued.
+
+* Using the add → commit → push and pull steps ensures repositories remain up to date across multiple systems.
+
+* SSH key authentication enhances security over passwords and can be fully scripted for automation.
