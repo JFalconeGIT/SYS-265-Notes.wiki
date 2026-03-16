@@ -54,3 +54,19 @@ An SSH agent allows you to decrypt your private key, in this case, for 4 hours, 
 
 Demonstrate passwordless SSH with RSA authentication to both ansible1 and ansible2 from the controller. Provide a screenshot similar to the one below showing passwordless authentication, followed by passwordless elevation to root on each system.
 
+<img width="884" height="620" alt="image" src="https://github.com/user-attachments/assets/50a6fd0c-0654-471e-9d69-d329a11a2172" />
+
+***
+
+# First Run: 
+
+Setup the following directory hierarchy and inventory file on controller-(name). Ansible01-(name) and ansible01-(name) resolve via DNS. Also, be sure to run the Ansible ping module. 
+
+<img width="1278" height="878" alt="image" src="https://github.com/user-attachments/assets/b1de0b29-d810-4c49-8a6b-99c097a6ce43" />
+
+## Bonus Question: 
+
+Run this while capturing via tcpdump. Describe what the packets tell you.
+
+
+
