@@ -68,5 +68,4 @@ Setup the following directory hierarchy and inventory file on controller-(name).
 
 Run this while capturing via tcpdump. Describe what the packets tell you.
 
-
-
+The tcpdump packets will show how Ansible communicates with the managed hosts, ansible01 and ansible02, in this case. The packets also show that the Ansible ping module is not the same as an ICMP ping. 
