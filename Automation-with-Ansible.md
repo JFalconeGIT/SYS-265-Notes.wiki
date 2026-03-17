@@ -1,6 +1,6 @@
 # **Automation with Ansible**
 
-Systems Administration 1 featured a brief introduction to automating Linux administration with Ansible.  We will extend this in Systems Administration 2 to include more advanced topics and Windows. We will control our heterogeneous server environment using Ansible on Ubuntu.
+Systems Administration 1 featured a brief introduction to automating Linux administration with Ansible. We will extend this in Systems Administration 2 to include more advanced topics and Windows. We will control our heterogeneous server environment using Ansible on Ubuntu.
 
 ***
 
@@ -12,7 +12,7 @@ We will no longer need web01, nmon01, and docker01. However, we will still need 
 
 ## Linux Accounts:
 
-* On controller - Create a named sudo user (name), and another sudo user named "deployer" 
+* On controller - Create a named sudo user (name), and another sudo user named "deployer." 
 
 ***
 
@@ -24,7 +24,7 @@ A screenshot similar to the one below showing an SSH session from mgmt01 to cont
 
 # Deliverable 2: 
 
-Within your ssh login as a named sudo user, use sudo su - deployer to switch to the deployer user.  Provide a screenshot similar to the one below.
+Within your SSH login as a named sudo user, use sudo su - deployer to switch to the deployer user. Provide a screenshot similar to the one below.
 
 <img width="824" height="146" alt="image" src="https://github.com/user-attachments/assets/171bae25-0695-4cf4-bb8a-4f672634266a" />
 
@@ -38,7 +38,7 @@ The command to install Ansible is as follows:
 
 # Deliverable 3: 
 
-Provide a screenshot similar to the one below, indicating a successful ansible installation:
+Provide a screenshot similar to the one below, indicating a successful Ansible installation:
 
 <img width="1722" height="368" alt="image" src="https://github.com/user-attachments/assets/272760bd-ff61-481b-a24d-2b225afaf478" />
 
@@ -60,7 +60,7 @@ Demonstrate passwordless SSH with RSA authentication to both ansible1 and ansibl
 
 # First Run: 
 
-Setup the following directory hierarchy and inventory file on controller-(name). Ansible01-(name) and ansible01-(name) resolve via DNS. Also, be sure to run the Ansible ping module. 
+Set up the following directory hierarchy and inventory file on the controller-(name). Ansible01-(name) and ansible01-(name) resolve via DNS. Also, be sure to run the Ansible ping module. 
 
 <img width="1278" height="878" alt="image" src="https://github.com/user-attachments/assets/b1de0b29-d810-4c49-8a6b-99c097a6ce43" />
 
@@ -69,3 +69,74 @@ Setup the following directory hierarchy and inventory file on controller-(name).
 Run this while capturing via tcpdump. Describe what the packets tell you.
 
 The tcpdump packets will show how Ansible communicates with the managed hosts, ansible01 and ansible02, in this case. The packets also show that the Ansible ping module is not the same as an ICMP ping. 
+
+Try a few ad-hoc operating system commands like the ones below.
+
+# Deliverable 5:
+
+Provide a screenshot of one of your executed commands (not id)
+
+<img width="2110" height="1190" alt="image" src="https://github.com/user-attachments/assets/37e519d2-444e-4425-b2ed-11c1c0128deb" />
+
+Update your inventory to categorize your ansible2 host by type. Then test ping against just the hosts under the [webmin] tag.
+
+<img width="1278" height="486" alt="image" src="https://github.com/user-attachments/assets/27915114-ffd0-4a15-ba70-39fb2d57b950" />
+
+***
+
+# webmin Playbook Installation 
+
+Ansible Galaxy is similar to Docker Hub and hosts a rich set of Ansible roles and playbooks. We are going to use a relatively simple script that installs an administration tool on the Rocky server.
+
+<img width="1604" height="296" alt="image" src="https://github.com/user-attachments/assets/d7f84bb4-4411-4b23-9a6c-2aa733e7e947" />
+
+**or for the updated role**
+
+<img width="1604" height="296" alt="image" src="https://github.com/user-attachments/assets/87bec102-a9d0-49d9-8c6a-b046e086a1e1" />
+
+Configure the inventory so that ansible2 is in the webmin group. Create a playbook named webmin.yml in the roles directory with the displayed content. Also, YAML formatting is similar to Python in its use of spaced indentation.
+
+<img width="994" height="554" alt="image" src="https://github.com/user-attachments/assets/759c2ab5-ba2b-4433-aac7-a798e97c756e" />
+
+The supplementary `tasks` section was added to address the role's improper management of the CentOS/Rocky firewall.
+
+# Run the Playbook:
+
+<img width="2520" height="1396" alt="image" src="https://github.com/user-attachments/assets/31ccbf99-0363-429c-8cfa-35382b31313e" />
+<img width="2520" height="670" alt="image" src="https://github.com/user-attachments/assets/798d20ae-b3ef-4b96-bc65-ccc5600524d4" />
+
+***
+
+# Login to webmin as root@ansible02
+
+<img width="2520" height="670" alt="image" src="https://github.com/user-attachments/assets/8c990f54-faa5-429d-b3a2-80113f0f8ce7" />
+
+# Deliverable 6: 
+
+Screenshot of the Webmin web interface logged in as root at https://ansible2-yourname.yourname.local:10000
+
+<img width="2564" height="1524" alt="image" src="https://github.com/user-attachments/assets/58e7fcf5-11a2-48d6-a533-e0626740148f" />
+
+***
+
+# Ansible Galaxy
+
+Go to galaxy.ansible.com and spend some time looking for roles that are built for your server's OS family. 
+
+# Deliverable 7:
+
+Deploy a different role to ansible1. Provide a screenshot of your successful playbook execution.
+
+<img width="2564" height="1524" alt="image" src="https://github.com/user-attachments/assets/ecee0c3e-b8ae-4543-a158-cb2aa99035d0" />
+<img width="2508" height="1442" alt="image" src="https://github.com/user-attachments/assets/1d3ceb09-ea93-4dee-b0e8-9c6025f4e4c4" />
+
+# Deliverable 8:
+
+Provide a screenshot of your new service functionality from a remote client perspective.
+
+<img width="2508" height="712" alt="image" src="https://github.com/user-attachments/assets/5d9e5051-dfd9-471e-b7b6-81238923a9a2" />
+
+***
+
+# Windows Automation:
+
