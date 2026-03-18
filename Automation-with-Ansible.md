@@ -140,3 +140,30 @@ Provide a screenshot of your new service functionality from a remote client pers
 
 # Windows Automation:
 
+## Preparing mgmt01 for Ansible:
+
+In the Spring of 2021, Microsoft started using SSH services on Windows Systems in lieu of WinRM. 
+
+If installing doesn't go as planned, then there are two usual solutions:
+
+1) It is possible that the Windows Update service needs to be automatically enabled and the host restarted.
+
+2) Navigate through OpenSSH's GitHub to select and install the correct .msi installer file, which bypasses the Windows Update Service enablement. 
+
+## Make sure OpenSSH is running on mgmt01:
+
+<img width="2508" height="472" alt="image" src="https://github.com/user-attachments/assets/ba1c1449-8580-4e69-8275-b8b3c7f8483a" />
+
+## Set Powershell as the Default SSH Shell:
+
+<img width="2508" height="472" alt="image" src="https://github.com/user-attachments/assets/d7fc4a62-5804-4322-8e49-aa860c26bbff" />
+
+# Deliverable 9:
+
+SSH into mgmt01 from controller.
+
+<img width="1280" height="112" alt="image" src="https://github.com/user-attachments/assets/3ec8e043-5337-42a8-9030-f3bd498d638d" />
+<img width="1446" height="210" alt="image" src="https://github.com/user-attachments/assets/f21592e1-7cd0-4edf-a1ce-a2a5935b0161" />
+
+Update your inventory file to add a new group called Windows with mgmt01-yourname as the host in that group. Also include the variables associated with that group [windows:vars].
+
