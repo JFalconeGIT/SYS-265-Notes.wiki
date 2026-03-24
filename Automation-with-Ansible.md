@@ -176,4 +176,3 @@ Show a successful win_ping from controller to mgmt01.
 <img width="2094" height="280" alt="image" src="https://github.com/user-attachments/assets/6f56d395-3d5b-4354-a6b1-63ab3ffa682a" />
 
 Next, add wks01 to the inventory under the Windows category, then rerun win_ping. You may face an issue when attempting to fully add wks01. The solution I found was to disable host key checking via the ansible.cfg file. Then, 
-
