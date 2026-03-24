@@ -175,4 +175,23 @@ Show a successful win_ping from controller to mgmt01.
 
 <img width="2094" height="280" alt="image" src="https://github.com/user-attachments/assets/6f56d395-3d5b-4354-a6b1-63ab3ffa682a" />
 
-Next, add wks01 to the inventory under the Windows category, then rerun win_ping. You may face an issue when attempting to fully add wks01. The solution I found was to disable host key checking via the ansible.cfg file. Then, 
+***
+
+# Software deployment using win_chocolatey
+
+Construct a new playbook within the roles directory called windows_software.yml.  This is a simple playbook that uses built-in ansible functionality as opposed to a downloaded role.  The list of tasks below will use a module called win_chocolatey which is a package manager for Windows similar to apt-get or yum that is becoming more popular in enterprises.
+
+# Deliverable 11: 
+
+Provide a screenshot showing the successful playbook run and software installation.
+
+<img width="2396" height="588" alt="image" src="https://github.com/user-attachments/assets/17826642-1533-4bcc-b185-aa0b08d5a812" />
+
+See if you can figure out how to add the Notepad++ for windows package to wks1 and mgmt01.  Rerun your playbook.  
+
+# Deliverable 13: 
+
+Provide a screenshot from an ssh session to mgmt01 that displays installed packages similar to the one below, notepad++ should be there.
+
+<img width="1436" height="574" alt="image" src="https://github.com/user-attachments/assets/6d03c2de-bf87-4972-b049-5bcd758ab430" />
+
