@@ -1,4 +1,4 @@
-#Objectives:
+# Objectives:
 
 Set up GPO and deploy the application. 
 
