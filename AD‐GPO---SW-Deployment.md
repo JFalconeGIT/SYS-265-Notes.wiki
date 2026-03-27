@@ -10,3 +10,8 @@ From AD Users and Computers, create a "Test OU," then move your normal user and 
 
 Now using PowerShell commands, create another OU called "Software Deploy," then like with the "Test OU" move your normal user and wks01 into the new OU. Be sure to delete the old "Test OU." 
 
+
+# Deliverable 1:
+
+Show PowerShell commands and output on ad01 via mgmt01. 
+
